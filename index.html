@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Free Fire Thường</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: #0b0e14;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 12px;
+            transition: background 0.3s;
+        }
+        /* Theme colors */
+        body.theme-dark {
+            background: #0b0e14;
+        }
+        body.theme-light {
+            background: #e8ecf2;
+        }
+        body.theme-blue {
+            background: #0a1628;
+        }
+        body.theme-purple {
+            background: #140d1f;
+        }
+        body.theme-green {
+            background: #0a1a12;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: #161c26;
+            border-radius: 28px;
+            padding: 22px 18px 26px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.8);
+            border: 1px solid #29303f;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        body.theme-light .container {
+            background: #f0f4fa;
+            border-color: #c8d0dd;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+        body.theme-blue .container {
+            background: #0d1b33;
+            border-color: #1d3a6b;
+        }
+        body.theme-purple .container {
+            background: #1c112b;
+            border-color: #3d2860;
+        }
+        body.theme-green .container {
+            background: #0f231a;
+            border-color: #1d4a35;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #f5c542;
+            letter-spacing: 0.2px;
+        }
+        body.theme-light .header h1 {
+            color: #c9941e;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .badge {
+            background: #d63d2a;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 40px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .clock {
+            font-size: 15px;
+            font-weight: 600;
+            color: #a8b8d4;
+            background: #1e2634;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid #2c3547;
+            letter-spacing: 0.5px;
+            font-variant-numeric: tabular-nums;
+            min-width: 75px;
+            text-align: center;
+        }
+        body.theme-light .clock {
+            background: #e2e8f0;
+            color: #2d3748;
+            border-color: #cbd5e0;
+        }
+        .sub-header {
+            font-size: 13px;
+            color: #6f80a2;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #232b3b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        body.theme-light .sub-header {
+            color: #4a5568;
+            border-bottom-color: #cbd5e0;
+        }
+
+        /* THEME PICKER */
+        .theme-picker {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .theme-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.15s;
+            flex-shrink: 0;
+        }
+        .theme-dot.active {
+            border-color: #f5c542;
+            transform: scale(1.1);
+        }
+        .theme-dot.dark { background: #0b0e14; }
+        .theme-dot.light { background: #e8ecf2; }
+        .theme-dot.blue { background: #0a1628; }
+        .theme-dot.purple { background: #140d1f; }
+        .theme-dot.green { background: #0a1a12; }
+
+        /* SECTION LABEL */
+        .section-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #a8b8d4;
+            margin-bottom: 8px;
+            margin-top: 10px;
+        }
+        body.theme-light .section-label {
+            color: #4a5568;
+        }
+
+        /* PROXY ITEM */
+        .proxy-item {
+            background: #1e2634;
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1.5px solid #2c3547;
+            transition: 0.15s;
+            cursor: pointer;
+        }
+        body.theme-light .proxy-item {
+            background: #f7fafc;
+            border-color: #d2dce8;
+        }
+        body.theme-blue .proxy-item {
+            background: #10233d;
+            border-color: #1d3a6b;
+        }
+        body.theme-purple .proxy-item {
+            background: #241737;
+            border-color: #3d2860;
+        }
+        body.theme-green .proxy-item {
+            background: #142b20;
+            border-color: #1d4a35;
+        }
+
+        .proxy-item.active {
+            border-color: #f5c542;
+            background: #252f42;
+        }
+        body.theme-light .proxy-item.active {
+            background: #edf2f7;
+            border-color: #c9941e;
+        }
+        body.theme-blue .proxy-item.active {
+            background: #142d52;
+            border-color: #f5c542;
+        }
+        body.theme-purple .proxy-item.active {
+            background: #2e1c47;
+            border-color: #f5c542;
+        }
+        body.theme-green .proxy-item.active {
+            background: #1a3a2a;
+            border-color: #f5c542;
+        }
+
+        .proxy-item .left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .proxy-item .fake-check {
+            width: 20px;
+            height: 20px;
+            background: #141b26;
+            border: 2px solid #363f55;
+            border-radius: 5px;
+            flex-shrink: 0;
+            transition: 0.12s;
+        }
+        body.theme-light .proxy-item .fake-check {
+            background: #e2e8f0;
+            border-color: #b0c0d0;
+        }
+        .proxy-item .fake-check.checked {
+            background: #f5c542;
+            border-color: #f5c542;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #121a26;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .proxy-item .label {
+            font-size: 15px;
+            font-weight: 500;
+            color: #d8e0ee;
+        }
+        body.theme-light .proxy-item .label {
+            color: #2d3748;
+        }
+        .proxy-item .label small {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            color: #6d7e9e;
+            margin-top: 1px;
+        }
+        body.theme-light .proxy-item .label small {
+            color: #718096;
+        }
+
+        .switch {
+            width: 48px;
+            height: 28px;
+            background: #2a3448;
+            border-radius: 40px;
+            position: relative;
+            flex-shrink: 0;
+            transition: 0.2s;
+            border: 1px solid #3b465e;
+            cursor: pointer;
+        }
+        body.theme-light .switch {
+            background: #cbd5e0;
+            border-color: #b0c0d0;
+        }
+        .switch.on {
+            background: #f5c542;
+            border-color: #f5c542;
+        }
+        .switch .thumb {
+            width: 22px;
+            height: 22px;
+            background: #f0f4ff;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+        body.theme-light .switch .thumb {
+            background: #fff;
+        }
+        .switch.on .thumb {
+            left: 22px;
+            background: #121a26;
+        }
+
+        /* BUTTON ROW */
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+        }
+        .btn-activate {
+            flex: 1;
+            padding: 15px 0;
+            background: #212a3a;
+            border: 1.5px solid #343f58;
+            border-radius: 60px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #6f80a2;
+            text-align: center;
+            cursor: default;
+            transition: 0.15s;
+            letter-spacing: 0.3px;
+        }
+        body.theme-light .btn-activate {
+            background: #e2e8f0;
+            border-color: #b0c0d0;
+            color: #718096;
+        }
+        .btn-activate.ready {
+            background: #2f3b54;
+            border-color: #f5c542;
+            color: #f5c542;
+            cursor: pointer;
+        }
+        body.theme-light .btn-activate.ready {
+            background: #edf2f7;
+            border-color: #c9941e;
+            color: #c9941e;
+        }
+        .btn-activate.ready:active {
+            transform: scale(0.97);
+        }
+        .btn-open {
+            flex: 1.5;
+            padding: 15px 0;
+            background: #f5c542;
+            border: none;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #121a26;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #b3871e;
+            transition: 0.06s linear;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .btn-open:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #b3871e;
+        }
+
+        .toast {
+            font-size: 13px;
+            color: #6f80a2;
+            text-align: center;
+            margin-top: 16px;
+            min-height: 22px;
+            transition: 0.2s;
+        }
+        body.theme-light .toast {
+            color: #4a5568;
+        }
+        .toast.success { color: #8bc34a; }
+        .toast.warning { color: #f5c542; }
+        .toast.error { color: #e57373; }
+
+        /* Responsive */
+        @media (max-width: 420px) {
+            .header h1 { font-size: 18px; }
+            .clock { font-size: 13px; min-width: 60px; }
+            .proxy-item .label { font-size: 13px; }
+            .btn-open { font-size: 15px; }
+        }
+    </style>
+</head>
+<body class="theme-dark">
+
+<div class="container" id="app">
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Free Fire Thường</h1>
+        <div class="header-right">
+            <span class="clock" id="clockDisplay">--:--</span>
+            <span class="badge">AUTO</span>
+        </div>
+    </div>
+    <div class="sub-header">
+        <span>com.dts.freefireth</span>
+        <div class="theme-picker">
+            <div class="theme-dot dark active" data-theme="dark" title="Tối"></div>
+            <div class="theme-dot light" data-theme="light" title="Sáng"></div>
+            <div class="theme-dot blue" data-theme="blue" title="Xanh dương"></div>
+            <div class="theme-dot purple" data-theme="purple" title="Tím"></div>
+            <div class="theme-dot green" data-theme="green" title="Xanh lá"></div>
+        </div>
+    </div>
+
+    <!-- PROXY BODY -->
+    <div class="section-label">Proxy Body</div>
+    <div class="proxy-item" data-key="body">
+        <div class="left">
+            <div class="fake-check" id="chk-body"></div>
+            <span class="label">Full Đỏ Xoá Màu Vàng</span>
+        </div>
+        <div class="switch" id="sw-body"><div class="thumb"></div></div>
+    </div>
+
+    <!-- PROXY CỔ -->
+    <div class="section-label">Proxy Cổ</div>
+    <div class="proxy-item" data-key="coV1">
+        <div class="left">
+            <div class="fake-check" id="chk-coV1"></div>
+            <span class="label">Cổ V1 <small>Aim cổ ít lộ hơn</small></span>
+        </div>
+        <div class="switch" id="sw-coV1"><div class="thumb"></div></div>
+    </div>
+    <div class="proxy-item" data-key="coV2">
+        <div class="left">
+            <div class="fake-check" id="chk-coV2"></div>
+            <span class="label">Cổ V2 <small>Vùng cổ màu đỏ to hơn, bám hơn</small></span>
+        </div>
+        <div class="switch" id="sw-coV2"><div class="thumb"></div></div>
+    </div>
+
+    <!-- PROXY DRAG -->
+    <div class="section-label">Proxy Drag</div>
+    <div class="proxy-item" data-key="drag">
+        <div class="left">
+            <div class="fake-check" id="chk-drag"></div>
+            <span class="label">Proxy Drag <small>Aim kéo nhẹ tâm lên đỉnh đầu</small></span>
+        </div>
+        <div class="switch" id="sw-drag"><div class="thumb"></div></div>
+    </div>
+
+    <!-- PROXY MAGIC -->
+    <div class="section-label">Proxy Magic</div>
+    <div class="proxy-item" data-key="magic">
+        <div class="left">
+            <div class="fake-check" id="chk-magic"></div>
+            <span class="label">Proxy Magic <small>Đạn ma thuật</small></span>
+        </div>
+        <div class="switch" id="sw-magic"><div class="thumb"></div></div>
+    </div>
+
+    <!-- ĐỊNH VỊ SÚNG -->
+    <div class="section-label">Định Vị</div>
+    <div class="proxy-item" data-key="gunLoc">
+        <div class="left">
+            <div class="fake-check" id="chk-gunLoc"></div>
+            <span class="label">Định Vị Súng <small>Hiện vị trí súng trên map</small></span>
+        </div>
+        <div class="switch" id="sw-gunLoc"><div class="thumb"></div></div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="btn-row">
+        <div class="btn-activate" id="btnActivate">ĐĂNG KÍCH HOẠT</div>
+        <div class="btn-open" id="btnOpen">MỞ GAME</div>
+    </div>
+
+    <div class="toast" id="toast">🔘 Chọn proxy trước khi kích hoạt</div>
+</div>
+
+<script>
+    (function() {
+        // ===== STATE =====
+        const state = {
+            body: false,
+            coV1: false,
+            coV2: false,
+            drag: false,
+            magic: false,
+            gunLoc: false
+        };
+
+        // ===== DOM REFS =====
+        const items = {
+            body: { item: document.querySelector('[data-key="body"]'), chk: document.getElementById('chk-body'), sw: document.getElementById('sw-body') },
+            coV1: { item: document.querySelector('[data-key="coV1"]'), chk: document.getElementById('chk-coV1'), sw: document.getElementById('sw-coV1') },
+            coV2: { item: document.querySelector('[data-key="coV2"]'), chk: document.getElementById('chk-coV2'), sw: document.getElementById('sw-coV2') },
+            drag: { item: document.querySelector('[data-key="drag"]'), chk: document.getElementById('chk-drag'), sw: document.getElementById('sw-drag') },
+            magic: { item: document.querySelector('[data-key="magic"]'), chk: document.getElementById('chk-magic'), sw: document.getElementById('sw-magic') },
+            chamssung: { item: document.querySelector('[data-key="chamssung"]'), chk: document.getElementById('chk-chamssung'), sw: document.getElementById('sw-chamssung') }
+        };
+
+        const btnActivate = document.getElementById('btnActivate');
+        const btnOpen = document.getElementById('btnOpen');
+        const toast = document.getElementById('toast');
+        const clockDisplay = document.getElementById('clockDisplay');
+
+        // ===== LOAD SAVED =====
+        try {
+            const saved = localStorage.getItem('ffproxy_state');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                Object.assign(state, parsed);
+            }
+            const theme = localStorage.getItem('ffproxy_theme') || 'dark';
+            document.body.className = 'theme-' + theme;
+            document.querySelectorAll('.theme-dot').forEach(el => {
+                el.classList.toggle('active', el.dataset.theme === theme);
+            });
+        } catch (_) {}
+
+        // ===== CLOCK =====
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            clockDisplay.textContent = h + ':' + m;
+        }
+        updateClock();
+        setInterval(updateClock, 30000);
+
+        // ===== RENDER =====
+        function render() {
+            let anyActive = false;
+            for (const key in state) {
+                const val = state[key];
+                if (val) anyActive = true;
+                const refs = items[key];
+                if (!refs) continue;
+                refs.item.classList.toggle('active', val);
+                refs.chk.classList.toggle('checked', val);
+                refs.chk.textContent = val ? '✓' : '';
+                refs.sw.classList.toggle('on', val);
+            }
+            if (anyActive) {
+                btnActivate.classList.add('ready');
+                btnActivate.textContent = 'ĐĂNG KÍCH HOẠT';
+            } else {
+                btnActivate.classList.remove('ready');
+                btnActivate.textContent = 'ĐĂNG KÍCH HOẠT';
+            }
+            localStorage.setItem('ffproxy_state', JSON.stringify(state));
+        }
+
+        // ===== TOGGLE =====
+        function toggle(key) {
+            state[key] = !state[key];
+            render();
+            const status = state[key] ? 'BẬT' : 'TẮT';
+            toast.textContent = '✅ ' + key + ' → ' + status;
+            toast.className = 'toast success';
+            setTimeout(() => { toast.className = 'toast'; }, 1500);
+        }
+
+        // ===== ACTIVATE ALL / NONE =====
+        function activateAll() {
+            const keys = Object.keys(state);
+            const anyOn = keys.some(k => state[k]);
+            if (anyOn) {
+                keys.forEach(k => state[k] = false);
+                toast.textContent = '🔴 Đã tắt proxy';
+                toast.className = 'toast error';
+            } else {
+                keys.forEach(k => state[k] = true);
+                toast.textContent = '🟢 Đã bật proxy';
+                toast.className = 'toast success';
+            }
+            render();
+            setTimeout(() => { toast.className = 'toast'; }, 1500);
+        }
+
+        // ===== OPEN GAME VIA SHORTCUT =====
+        function openGame() {
+            const activeList = Object.keys(state).filter(k => state[k]);
+            if (activeList.length === 0) {
+                toast.textContent = '⚠️ Chưa bật proxy nào — vẫn mở game';
+                toast.className = 'toast warning';
+                setTimeout(() => { toast.className = 'toast'; }, 1500);
+            } else {
+                toast.textContent = '🚀 Mở game với: ' + activeList.join(', ');
+                toast.className = 'toast success';
+                setTimeout(() => { toast.className = 'toast'; }, 2000);
+            }
+
+            // Dùng URL scheme để gọi Shortcut trên iOS
+            // Sửa tên shortcut cho đúng với tên ông chủ đã đặt
+            const shortcutName = 'Free Fire'; // ← sửa tên shortcut ở đây
+            const url = 'shortcuts://run-shortcut?name=' + encodeURIComponent(shortcutName);
+
+            // Thử mở bằng shortcut trước
+            const win = window.open(url, '_blank');
+            if (!win || win.closed) {
+                // Fallback: mở game trực tiếp (Android / không có shortcut)
+                const pkg = 'com.dts.freefireth';
+                const intentUrl = 'intent://' + pkg + '#Intent;scheme=market;package=' + pkg + ';end';
+                window.location.href = intentUrl;
+                setTimeout(() => {
+                    window.location.href = 'https://play.google.com/store/apps/details?id=' + pkg;
+                }, 800);
+            }
+        }
+
+        // ===== THEME =====
+        function setTheme(theme) {
+            document.body.className = 'theme-' + theme;
+            document.querySelectorAll('.theme-dot').forEach(el => {
+                el.classList.toggle('active', el.dataset.theme === theme);
+            });
+            localStorage.setItem('ffproxy_theme', theme);
+        }
+
+        // ===== ATTACH EVENTS =====
+        for (const key in items) {
+            const refs = items[key];
+            refs.item.addEventListener('click', function(e) {
+                if (e.target.closest('.switch')) return;
+                toggle(key);
+            });
+            refs.sw.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggle(key);
+            });
+        }
+
+        btnActivate.addEventListener('click', function() {
+            if (btnActivate.classList.contains('ready')) {
+                activateAll();
+            } else {
+                toast.textContent = '⚠️ Hãy chọn ít nhất 1 proxy trước';
+                toast.className = 'toast warning';
+                setTimeout(() => { toast.className = 'toast'; }, 1500);
+            }
+        });
+
+        btnOpen.addEventListener('click', openGame);
+
+        document.querySelectorAll('.theme-dot').forEach(el => {
+            el.addEventListener('click', function() {
+                setTheme(this.dataset.theme);
+            });
+        });
+
+        // ===== INIT =====
+        render();
+        toast.textContent = '🔘 Chọn proxy trước khi kích hoạt';
+        toast.className = 'toast';
+    })();
+</script>
+
+</body>
+</html>
